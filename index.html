@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loopy Confession 💖</title>
+  <style>
+    /* --- GENERAL STYLING --- */
+    body {
+      background: linear-gradient(to bottom, #ffe6f2, #fff0f5);
+      font-family: 'Comic Sans MS', cursive;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      color: #ff6fa9;
+      font-size: 2em;
+      margin-top: 60px;
+      min-height: 80px;
+      transition: opacity 0.5s ease;
+    }
+
+    #message {
+      color: #ff6fa9;
+      font-size: 1.2em;
+      margin-top: 10px;
+      min-height: 30px;
+    }
+
+    /* --- BUTTON STYLING --- */
+    .btn {
+      background-color: #ffb6c1;
+      border: none;
+      color: white;
+      padding: 12px 25px;
+      margin: 10px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 1.3em;
+      box-shadow: 0 0 10px rgba(255,182,193,0.5);
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 20px rgba(255,182,193,0.8), 0 0 30px rgba(255,105,180,0.5);
+    }
+
+    /* --- IMAGE/GIF --- */
+    img {
+      width: 220px;
+      border-radius: 10px;
+      margin-top: 20px;
+      transition: opacity 0.5s ease;
+    }
+
+    /* --- SAKURA FLOWER ANIMATION --- */
+    .flower-container {
+      position: relative;
+      width: 100%;
+      height: 300px;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      margin-top: 40px;
+    }
+
+    .flower {
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      top: 50%;
+      left: 50%;
+      transform-style: preserve-3d;
+      opacity: 0;
+      animation: bloom 1.5s forwards;
+    }
+
+    .petal {
+      position: absolute;
+      width: 40px;
+      height: 60px;
+      background: radial-gradient(circle at center, #ffb7c5 60%, #f080a0 90%);
+      border-radius: 50% 50% 45% 45% / 60% 60% 40% 40%;
+      box-shadow: 0 2px 4px rgba(255, 182, 193, 0.7);
+      transform-origin: bottom center;
+      opacity: 0.9;
+    }
+
+    .petal:nth-child(1) { transform: rotate(0deg) translateY(-30px); }
+    .petal:nth-child(2) { transform: rotate(60deg) translateY(-30px); }
+    .petal:nth-child(3) { transform: rotate(120deg) translateY(-30px); }
+    .petal:nth-child(4) { transform: rotate(180deg) translateY(-30px); }
+    .petal:nth-child(5) { transform: rotate(240deg) translateY(-30px); }
+    .petal:nth-child(6) { transform: rotate(300deg) translateY(-30px); }
+
+    @keyframes bloom {
+      0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+      100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    }
+
+    #thankYou {
+      font-size: 2em;
+      color: #ff6fa9;
+      margin-top: 40px;
+      display: none;
+      animation: fadeIn 2s forwards;
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: scale(0.8); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <h1 id="question"></h1>
+  <div>
+    <button class="btn" id="yesBtn"></button>
+    <button class="btn" id="noBtn"></button>
+  </div>
+
+  <img id="gif" src="" alt="Loopy GIF">
+  <p id="message"></p>
+
+  <div class="flower-container" id="flowerContainer"></div>
+  <p id="thankYou"></p>
+
+  <script>
+    // 🌸 --- CUSTOMIZABLE STORY --- 🌸
+    const story = {
+      start: {
+        question: "happy birthday molly, could you please give me another chance?",
+        gif: "https://i.pinimg.com/236x/ab/3b/06/ab3b060571fa732523b7dbf80598a8e4.jpg",
+        yesText: "Yes",
+        noText: "No",
+        yes: "path1_yes",
+        no: "path1_no"
+      },
+
+      // ✅ YES paths (3 paths)
+      path1_yes: {
+        question: "REALLY?",
+        gif: "https://media.tenor.com/DN2Rj8E_DmMAAAAM/loopy-crying.gif",
+        yesText: "mhm you're lucky im nice",
+        noText: "Hmm maybe...",
+        yes: "path2_yes",
+        no: "path2_no"
+      },
+
+      path2_yes: {
+        question: "you're not messing with me right??",
+        gif: "https://hypahypa.eu/cdn/shop/files/zanmang-loopy-bubble-head-series-blind-box-02.webp?v=1757507583&width=160",
+        yesText: "nope",
+        noText: "i am, die",
+        yes: "path3_yes",
+        no: "path3_no"
+      },
+
+      path3_yes: {
+        question: "Thank you for giving me another chance 💐",
+        gif: "",
+        yesText: "",
+        noText: "",
+        yes: "end",
+        no: "end",
+        end: true
+      },
+
+      // ❌ NO paths (3 paths)
+      path1_no: {
+        question: "you're joking right haha...?",
+        gif: "https://media.tenor.com/DN2Rj8E_DmMAAAAM/loopy-crying.gif",
+        yesText: "maybe",
+        noText: "no i hate u",
+        yes: "start",
+        no: "start"
+      },
+
+      path2_no: {
+        question: "don't make me cry",
+        gif: "https://media.tenor.com/wS-fukn3U4gAAAAC/loopy-pout.gif",
+        yesText: "you're lucky im nice",
+        noText: "die",
+        yes: "path3_yes",
+        no: "path3_no"
+      },
+
+      path3_no: {
+        question: "dont do that",
+        gif: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSW8tW9oAcTFdkimS40Dqs6B3jUgRz-MMCbfQ&s",
+        yesText: "Fine... yes",
+        noText: "Still no",
+        yes: "path3_yes",
+        no: "path3_no"
+      }
+    };
+
+    // 🌸 --- LOGIC --- 🌸
+    const question = document.getElementById('question');
+    const gif = document.getElementById('gif');
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const flowerContainer = document.getElementById('flowerContainer');
+    const thankYou = document.getElementById('thankYou');
+
+    let current = "start";
+
+    function showScene(id) {
+      const scene = story[id];
+      current = id;
+
+      if (scene.end) {
+        endScene();
+        return;
+      }
+
+      question.textContent = scene.question;
+      gif.src = scene.gif || "";
+      yesBtn.textContent = scene.yesText;
+      noBtn.textContent = scene.noText;
+
+      yesBtn.onclick = () => showScene(scene.yes);
+      noBtn.onclick = () => showScene(scene.no);
+    }
+
+    function endScene() {
+      question.style.opacity = 0;
+      gif.style.opacity = 0;
+      yesBtn.style.display = "none";
+      noBtn.style.display = "none";
+
+      setTimeout(() => {
+        flowerContainer.style.display = "flex";
+        createFlowers();
+        thankYou.textContent = "Ive missed u cutie";
+        thankYou.style.display = "block";
+      }, 800);
+    }
+
+    function createFlowers() {
+      flowerContainer.innerHTML = "";
+      const positions = [20, 40, 60, 80, 50]; // % horizontal positions
+
+      for (let i = 0; i < positions.length; i++) {
+        const flower = document.createElement('div');
+        flower.classList.add('flower');
+        flower.style.left = positions[i] + '%';
+        flower.style.top = `${60 + (i % 2) * 20}px`;
+        flower.style.animationDelay = `${i * 0.3}s`;
+
+        // 6 petals per flower
+        for (let p = 0; p < 6; p++) {
+          const petal = document.createElement('div');
+          petal.classList.add('petal');
+          flower.appendChild(petal);
+        }
+
+        flowerContainer.appendChild(flower);
+      }
+    }
+
+    showScene("start");
+  </script>
+</body>
+</html>
